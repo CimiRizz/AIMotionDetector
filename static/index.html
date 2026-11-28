@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotionTrack AI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">◉</span><div><b>MotionTrack AI</b><small>Liikkuvien kohteiden tunnistus</small></div></div>
+    <span class="status"><i></i> Paikallinen palvelin</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">COMPUTER VISION WORKSPACE</p><h1>Seuraa mitä tahansa liikkuvaa.</h1>
+      <p class="muted">Tunnista kohteet videosta tai seuraa niitä reaaliaikaisesti kameralla.</p></div>
+      <div class="model-chip">YOLO11n <span>+</span> ByteTrack</div>
+    </section>
+    <nav class="tabs">
+      <button class="tab active" data-tab="video">▣ Tallennettu video</button>
+      <button class="tab" data-tab="live">◉ Reaaliaikainen kamera</button>
+    </nav>
+    <section id="video-panel" class="panel">
+      <div class="panel-head"><div><h2>Videon analysointi</h2><p class="muted">Lataa video, niin sovellus tunnistaa ja seuraa kohteita.</p></div><span class="tag">MP4 · MOV · AVI · MKV · WebM</span></div>
+      <label class="dropzone" id="dropzone">
+        <input id="video-file" type="file" accept="video/*">
+        <span class="upload-icon">↑</span><b>Valitse videotiedosto</b><span class="muted">tai pudota tiedosto tähän</span>
+        <span id="file-name" class="file-name">Ei tiedostoa valittuna</span>
+      </label>
+      <div class="actions"><button id="analyze-btn" class="primary" disabled>Analysoi video</button><span id="video-status" class="muted">Valitse ensin videotiedosto.</span></div>
+      <div id="video-result" class="result hidden"><h3>Analysoitu video</h3><video id="result-video" controls playsinline></video></div>
+    </section>
+    <section id="live-panel" class="panel hidden">
+      <div class="panel-head"><div><h2>Reaaliaikainen seuranta</h2><p class="muted">Käytä tietokoneen webkameraa. Salli kameran käyttö selaimessa.</p></div><span class="tag live-tag">LIVE</span></div>
+      <div class="live-grid">
+        <div class="camera-box"><video id="camera" autoplay muted playsinline></video><canvas id="capture" class="hidden"></canvas><img id="processed" alt="Käsitelty kamerakuva" class="hidden"><div id="camera-placeholder" class="placeholder">Kamera ei ole käynnissä</div></div>
+        <aside class="stats"><div class="stat"><span>Seurattuja kohteita</span><b id="object-count">0</b></div><div class="stat"><span>Analysointitila</span><b id="live-state">Valmiina</b></div><p class="muted tiny">Nopeus- ja liikeratatiedot ovat tässä versiossa kuvakoordinaatteihin perustuvia.</p></aside>
+      </div>
+      <div class="actions"><button id="start-camera" class="primary">Käynnistä kamera</button><button id="stop-camera" class="secondary" disabled>Pysäytä</button><span id="live-status" class="muted">Kamera odottaa käynnistystä.</span></div>
+    </section>
+    <section class="info-grid">
+      <article><span class="info-icon">◎</span><h3>Automaattinen tunnistus</h3><p>YOLO tunnistaa useita yleisiä kohdeluokkia, kuten ihmiset, autot, polkupyörät ja eläimet.</p></article>
+      <article><span class="info-icon">⌁</span><h3>Kohteiden seuranta</h3><p>ByteTrack pyrkii säilyttämään saman tunnisteen kohteella videon ruudusta ruutuun.</p></article>
+      <article><span class="info-icon">↗</span><h3>Liikeradat</h3><p>Kohteiden aiemmat sijainnit piirretään näkyviin seurannan aikana.</p></article>
+    </section>
+    <footer>MotionTrack AI · Prototyyppi 0.1 · Käsittely tapahtuu omalla palvelimellasi.</footer>
+  </main>
+<script src="/static/app.js"></script>
+</body>
+</html>
